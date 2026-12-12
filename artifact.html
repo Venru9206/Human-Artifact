@@ -2,8 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>The Lost Art of Building Together | IDH 3034</title>
+  <title>The Solo Creator Era | IDH 3034</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Easter Egg Glitch Modal */
+    .easter-egg-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 30, 0.92);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .easter-egg-overlay.show {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+    .easter-egg-card {
+      max-width: 550px;
+      background: #050d26;
+      border: 2px solid #ff00aa;
+      box-shadow: 0 0 35px rgba(255, 0, 170, 0.6);
+      padding: 30px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    .easter-egg-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: #ff00aa;
+      margin-top: 0;
+      letter-spacing: 2px;
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(0, 240, 255, 0.3);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: #00f0ff;
+    }
+    .tldr-bait-btn {
+      background: transparent;
+      border: 1px solid #ff00aa;
+      color: #ff00aa;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s ease;
+    }
+    .tldr-bait-btn:hover {
+      background: #ff00aa;
+      color: #ffffff;
+      box-shadow: 0 0 12px #ff00aa;
+    }
+  </style>
 </head>
 <body>
 
@@ -26,7 +87,13 @@
         <div class="info-subtitle">A Lament for Human Collaboration in the Age of AI</div>
       </div>
 
-      <!-- Clickable Terminal Note Box (Hidden until a pink keyword is clicked) -->
+      <!-- Progress & Easter Egg Bait Bar -->
+      <div class="meta-bar">
+        <span id="progress-tracker">NODES EXPLORED: 1 / 5</span>
+        <button class="tldr-bait-btn" onclick="triggerTldrTrap()">[&#9889; TOO LONG? LET AI SUMMARIZE]</button>
+      </div>
+
+      <!-- Clickable Terminal Note Box -->
       <div id="terminal-box" class="terminal-box">
         <div class="terminal-header">
           <span id="terminal-title">// DATA LOG</span>
@@ -36,13 +103,14 @@
       </div>
 
       <!-- ==========================================
-           NODE 1: INTRODUCTION
+           NODE 01: INTRODUCTION
            ========================================== -->
       <section id="node-intro" class="story-node active">
         <div class="essay-progress">NODE 01 // THE SOLO CREATOR ERA</div>
         <div class="essay-body">
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Even <span class="data-term" onclick="openTerminal('Meta-Irony Check', 'Placeholder: Mention how this very site was built by one student + an AI in a single afternoon—proving the exact thesis of this essay.')">this website itself</span> is proof of how much a single person can now build alone.</p>
-          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Which consequence of this shift do you want to inspect first?</p>
+          <p>For most of human history, big ideas required other people. If you wanted to build a company, launch a research project, or create a complex piece of media, you had to assemble a team—combining different skill sets, negotiating compromises, and relying on one another to fill the gaps you couldn't cover alone. Today, generative AI can act as a coder, editor, researcher, and designer all at once, quietly turning what used to take an entire team into a solo afternoon project. Even <span class="data-term" onclick="openTerminal('Meta-Irony Check', 'This very website—from its hyper-wave layout to its interactive JavaScript—was built by one student collaborating with an AI rather than a human web team.')">this website itself</span> is proof of how much a single person can now accomplish on their own.</p>
+          <p>Because of that shift, working with other people is rapidly moving from a practical necessity to a purely optional choice. Once you remove the need to rely on others, the remaining incentives to collaborate are mostly social—and for anyone who already dislikes group work or feels socially drained, there is little practical reason to ever look back. Even people who genuinely enjoy teamwork can now find fast, frictionless companionship in an AI assistant that never pushes back, never misses a deadline, and never asks them to compromise. My fear is that as we grow accustomed to systems designed solely to accommodate us, we will slowly lose the patience, empathy, and regard for others that real human collaboration forces us to practice.</p>
+          <p>Which consequence of this shift do you want to inspect first?</p>
         </div>
         <div class="choice-deck">
           <button class="choice-btn" onclick="goToNode('node-path-a')">Path A: What Happens to Human Connection? &rarr;</button>
@@ -51,42 +119,57 @@
       </section>
 
       <!-- ==========================================
-           NODE 2A: PATH A (HUMAN CONNECTION)
+           NODE 02A: PATH A (HUMAN CONNECTION)
            ========================================== -->
       <section id="node-path-a" class="story-node">
         <div class="essay-progress">NODE 02A // THE COST TO HUMAN CONNECTION</div>
         <div class="essay-body">
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. When we replace teammates with prompts, we quietly eliminate <span class="data-term" onclick="openTerminal('Creative Friction', 'Placeholder: Note how disagreement and messy brainstorming between two humans spark ideas an agreeable AI would never suggest.')">creative friction</span> and shared struggle.</p>
-          <p>Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero.</p>
+          <p>Humans are fundamentally social creatures, and collaboration has never just been about dividing up labor—it is messy, slow, social, and built on shared vulnerability. When two people struggle through a difficult project together, that mutual risk is what transforms strangers into friends, peers into mentors, and coworkers into lifelong connections. By replacing teammates with prompts, we quietly eliminate <span class="data-term" onclick="openTerminal('Creative Friction', 'Productive disagreement between humans forces us to defend, refine, and rethink our ideas—something an endlessly agreeable AI rarely triggers.')">creative friction</span> and rob ourselves of the organic relationships that only form when people have to navigate real human personalities.</p>
+          <p>Just as importantly, working entirely alone leaves you with no one to truly share the victory with when the project is done. Telling an AI "we did it" feels hollow because we are not on a level playing field: humans rely on AI to amplify what we can do, while AI has no stakes, no pride, and no need for us at all. Real human collaboration works precisely because the need is mutual—each person brings something the other lacks, creating a bond of interdependence that a one-sided tool can never replicate.</p>
         </div>
         <div class="choice-deck">
-          <button class="choice-btn" onclick="goToNode('node-conclusion')">Continue to Final Reflection &rarr;</button>
-          <button class="choice-btn secondary" onclick="goToNode('node-path-b')">Explore AI-Led Breakthroughs Instead &rarr;</button>
+          <button class="choice-btn" onclick="goToNode('node-echo')">Next: The Echo Chamber of One &rarr;</button>
+          <button class="choice-btn secondary" onclick="goToNode('node-path-b')">Explore AI-Led Breakthroughs First &rarr;</button>
           <button class="choice-btn secondary" onclick="goToNode('node-intro')">&larr; Back to Intro</button>
         </div>
       </section>
 
       <!-- ==========================================
-           NODE 2B: PATH B (AI-LED BREAKTHROUGHS)
+           NODE 02B: PATH B (AI-LED BREAKTHROUGHS)
            ========================================== -->
       <section id="node-path-b" class="story-node">
         <div class="essay-progress">NODE 02B // WHEN MACHINES OWN THE MOONSHOTS</div>
         <div class="essay-body">
-          <p>Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique sem. Unlike the collective triumphs of the <span class="data-term" onclick="openTerminal('From Authors to Spectators', 'Placeholder: Compare team-driven milestones like early spaceflight or computing labs to future AI-discovered breakthroughs.')">past</span>, future discoveries risk turning humanity into passive spectators.</p>
-          <p>Fusce ac turpis quis ligula lacinia aliquet. Mauris ipsum. Nulla metus metus, ullamcorper vel, tincidunt sed, euismod in, nibh. Quisque volutpat condimentum velit. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+          <p>To be clear, expedited scientific progress—curing diseases, reversing climate damage, solving problems that have plagued humanity for centuries—is undeniably a good thing. Yet when AI makes the next historic leap instead of a room full of flawed, determined humans, humanity shifts from being the authors of greatness to mere spectators in our own story. Even though we built AI, we cannot truly claim credit for discoveries that operate far beyond the scope of human cognition; the beauty of past breakthroughs was watching the greatest human minds come together to beat impossible odds with limited computing power and sheer intellectual grit.</p>
+          <p>Part of what makes a human achievement thrilling is that success is never guaranteed, and every breakthrough carries the weight of human mortality. Unlike an AI—which can map genomes in the morning and star clusters in the afternoon with infinite time and zero emotional stake—humans have finite lives, which means dedicating decades to a single specialty is a genuine sacrifice. For a machine, a world-changing discovery is just the completion of another task before moving on to the next; for us, it is the culmination of a <span class="data-term" onclick="openTerminal('From Authors to Spectators', 'Compare collective human milestones—like the Apollo program or early computing labs—to future AI-generated discoveries where humans merely read the final output.')">lifetime of devotion</span>.</p>
         </div>
         <div class="choice-deck">
+          <button class="choice-btn" onclick="goToNode('node-echo')">Next: The Echo Chamber of One &rarr;</button>
+          <button class="choice-btn secondary" onclick="goToNode('node-path-a')">Explore Human Connection First &rarr;</button>
+          <button class="choice-btn secondary" onclick="goToNode('node-intro')">&larr; Back to Intro</button>
+        </div>
+      </section>
+
+            <!-- ==========================================
+           NODE 03: ROUND TWO EXPANSION NODE
+           ========================================== -->
+      <section id="node-echo" class="story-node">
+        <div class="essay-progress">NODE 03 // THE ECHO CHAMBER OF ONE</div>
+        <div class="essay-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>          
+        <div class="choice-deck">
           <button class="choice-btn" onclick="goToNode('node-conclusion')">Continue to Final Reflection &rarr;</button>
-          <button class="choice-btn secondary" onclick="goToNode('node-path-a')">Explore Human Connection Instead &rarr;</button>
           <button class="choice-btn secondary" onclick="goToNode('node-intro')">&larr; Back to Intro</button>
         </div>
       </section>
 
       <!-- ==========================================
-           NODE 3: CONCLUSION
+           NODE 04: CONCLUSION
            ========================================== -->
       <section id="node-conclusion" class="story-node">
-        <div class="essay-progress">NODE 03 // PROTECTING THE SPIRIT OF COLLABORATION</div>
+        <div class="essay-progress">NODE 04 // PROTECTING THE SPIRIT OF COLLABORATION</div>
         <div class="essay-body">
           <p>Nam nec ante. Sed lacinia, urna non tincidunt mattis, tortor neque adipiscing diam, a cursus ipsum ante quis turpis. Nulla facilisi. Ut fringilla. Suspendisse potenti. Nunc feugiat mi a tellus consequat imperdiet.</p>
           <p>Vestibulum sapien. Proin quam. Etiam ultrices. Suspendisse in justo eu magna luctus suscipit. Sed lectus. Integer euismod lacus luctus magna. Quisque cursus, metus vitae pharetra auctor, sem massa mattis sem, at interdum magna augue eget diam.</p>
@@ -97,7 +180,7 @@
         </div>
       </section>
 
-      <!-- Sources & AI Disclosure Footer (Matches your Infographic) -->
+      <!-- Sources & AI Disclosure Footer -->
       <div class="info-footer-data" style="margin-top: 50px;">
         <div class="sources-block">
           <h4>References &amp; Inspiration</h4>
@@ -116,12 +199,27 @@
   </main>
 
   <footer class="system-deck">
-    <div class="deck-status"><span class="pulse-dot"></span> ARTIFACT: ONLINE</div>
+    <div class="deck-status" style="cursor: pointer;" onclick="openTerminal('Author Fourth-Wall Log', 'Secret found! Yes, it is deeply ironic that I used an AI to help build an interactive essay warning against solo AI isolation—but the ideas, structure, and lament are 100% human.')"><span class="pulse-dot"></span> SYSTEM: ACTIVE [?]</div>
     <div class="deck-page">PAGE 03 / 03</div>
   </footer>
 
+  <!-- Easter Egg Modal -->
+  <div id="easter-egg-modal" class="easter-egg-overlay">
+    <div class="easter-egg-card">
+      <h3>// SHORTCUT INTERCEPTED</h3>
+      <p style="font-size: 1.15rem; line-height: 1.6; color: #e2e8f0; margin-bottom: 25px;">
+        Nice try! Clicking an AI summary button to skip a human-written essay about <em>human effort</em> proves my thesis in real time.<br><br>
+        No shortcuts today—go explore the nodes!
+      </p>
+      <button class="synth-btn" onclick="closeTldrTrap()">Return to Essay</button>
+    </div>
+  </div>
+
   <!-- Interactive Navigation & Data Log Script -->
   <script>
+    const visitedNodes = new Set(['node-intro']);
+    const totalNodes = 5;
+
     function goToNode(nodeId) {
       document.querySelectorAll('.story-node').forEach(node => {
         node.classList.remove('active');
@@ -130,6 +228,9 @@
       const target = document.getElementById(nodeId);
       if (target) {
         target.classList.add('active');
+        visitedNodes.add(nodeId);
+        document.getElementById('progress-tracker').textContent =
+          'NODES EXPLORED: ' + visitedNodes.size + ' / ' + totalNodes;
         document.querySelector('.infographic-container').scrollIntoView({ behavior: 'smooth' });
       }
     }
@@ -139,10 +240,19 @@
       document.getElementById('terminal-title').textContent = '// DATA LOG: ' + title.toUpperCase();
       document.getElementById('terminal-text').textContent = text;
       box.classList.add('open');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function closeTerminal() {
       document.getElementById('terminal-box').classList.remove('open');
+    }
+
+    function triggerTldrTrap() {
+      document.getElementById('easter-egg-modal').classList.add('show');
+    }
+
+    function closeTldrTrap() {
+      document.getElementById('easter-egg-modal').classList.remove('show');
     }
   </script>
 
