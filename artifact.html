@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Essay | IDH 3034</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-bar">
+    <div class="nav-links">
+      <a href="index.html" class="back-link">&larr; HOME</a>
+      <span style="color: #00f0ff;">|</span>
+      <a href="infographic.html" class="back-link">INFOGRAPHIC &rarr;</a>
+    </div>
+    <div class="class-name">IDH 3034 // ARTIFACT</div>
+  </header>
+
+  <main class="infographic-page">
+    <div class="infographic-container">
+      
+      <!-- Essay Header -->
+      <div class="info-header">
+        <h1 class="info-title">Essay Title Placeholder</h1>
+        <div class="info-subtitle">An Interactive Exploration of Humans &amp; Technology</div>
+      </div>
+
+      <!-- Clickable Terminal Note Box (Hidden until a pink keyword is clicked) -->
+      <div id="terminal-box" class="terminal-box">
+        <div class="terminal-header">
+          <span id="terminal-title">// DATA LOG</span>
+          <button class="close-terminal" onclick="closeTerminal()">[CLOSE X]</button>
+        </div>
+        <div id="terminal-text"></div>
+      </div>
+
+      <!-- ==========================================
+           NODE 1: INTRODUCTION
+           ========================================== -->
+      <section id="node-intro" class="story-node active">
+        <div class="essay-progress">NODE 01 // INTRODUCTION</div>
+        <div class="essay-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Click on highlighted terms like <span class="data-term" onclick="openTerminal('Algorithmic Bias', 'Placeholder note: Define key concept or drop an interesting stat from your class here.')">algorithmic bias</span> to inspect extra data logs as you read.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Which angle do you want to explore first?</p>
+        </div>
+        <div class="choice-deck">
+          <button class="choice-btn" onclick="goToNode('node-path-a')">Path A: Explore the Human Impact &rarr;</button>
+          <button class="choice-btn secondary" onclick="goToNode('node-path-b')">Path B: Explore the Tech Reality &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           NODE 2A: PATH A (HUMAN PERSPECTIVE)
+           ========================================== -->
+      <section id="node-path-a" class="story-node">
+        <div class="essay-progress">NODE 02A // THE HUMAN PERSPECTIVE</div>
+        <div class="essay-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.</p>
+          <p>Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero.</p>
+        </div>
+        <div class="choice-deck">
+          <button class="choice-btn" onclick="goToNode('node-conclusion')">Continue to Synthesis &rarr;</button>
+          <button class="choice-btn secondary" onclick="goToNode('node-path-b')">Switch to Path B Instead &rarr;</button>
+          <button class="choice-btn secondary" onclick="goToNode('node-intro')">&larr; Back to Start</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           NODE 2B: PATH B (TECH PERSPECTIVE)
+           ========================================== -->
+      <section id="node-path-b" class="story-node">
+        <div class="essay-progress">NODE 02B // THE TECHNOLOGICAL REALITY</div>
+        <div class="essay-body">
+          <p>Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor. Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa.</p>
+          <p>Fusce ac turpis quis ligula lacinia aliquet. Mauris ipsum. Nulla metus metus, ullamcorper vel, tincidunt sed, euismod in, nibh. Quisque volutpat condimentum velit. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+        </div>
+        <div class="choice-deck">
+          <button class="choice-btn" onclick="goToNode('node-conclusion')">Continue to Synthesis &rarr;</button>
+          <button class="choice-btn secondary" onclick="goToNode('node-path-a')">Switch to Path A Instead &rarr;</button>
+          <button class="choice-btn secondary" onclick="goToNode('node-intro')">&larr; Back to Start</button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           NODE 3: CONCLUSION
+           ========================================== -->
+      <section id="node-conclusion" class="story-node">
+        <div class="essay-progress">NODE 03 // FINAL SYNTHESIS</div>
+        <div class="essay-body">
+          <p>Nam nec ante. Sed lacinia, urna non tincidunt mattis, tortor neque adipiscing diam, a cursus ipsum ante quis turpis. Nulla facilisi. Ut fringilla. Suspendisse potenti. Nunc feugiat mi a tellus consequat imperdiet.</p>
+          <p>Vestibulum sapien. Proin quam. Etiam ultrices. Suspendisse in justo eu magna luctus suscipit. Sed lectus. Integer euismod lacus luctus magna. Quisque cursus, metus vitae pharetra auctor, sem massa mattis sem, at interdum magna augue eget diam.</p>
+        </div>
+        <div class="choice-deck">
+          <button class="choice-btn" onclick="goToNode('node-intro')">&#8634; Restart Essay</button>
+          <a href="infographic.html" class="synth-btn">View Infographic &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Sources & AI Disclosure Footer (Matches your Infographic) -->
+      <div class="info-footer-data" style="margin-top: 50px;">
+        <div class="sources-block">
+          <h4>References &amp; Inspiration</h4>
+          <ul>
+            <li>Placeholder Source 1 — Author / Article Title</li>
+            <li>Placeholder Source 2 — Class Discussion / Flipboard</li>
+          </ul>
+        </div>
+        <div class="ai-disclosure-block">
+          <h4>System / AI Disclosure</h4>
+          <p>Placeholder: Briefly note how AI assisted with HTML/CSS template structure while the essay ideas and writing are your own.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="system-deck">
+    <div class="deck-status"><span class="pulse-dot"></span> ARTIFACT: ONLINE</div>
+    <div class="deck-page">PAGE 03 / 03</div>
+  </footer>
+
+  <!-- Interactive Navigation & Data Log Script -->
+  <script>
+    function goToNode(nodeId) {
+      // Hide all sections
+      document.querySelectorAll('.story-node').forEach(node => {
+        node.classList.remove('active');
+      });
+      // Close any open terminal note
+      closeTerminal();
+      // Show selected section and scroll smoothly to top of container
+      const target = document.getElementById(nodeId);
+      if (target) {
+        target.classList.add('active');
+        document.querySelector('.infographic-container').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function openTerminal(title, text) {
+      const box = document.getElementById('terminal-box');
+      document.getElementById('terminal-title').textContent = '// DATA LOG: ' + title.toUpperCase();
+      document.getElementById('terminal-text').textContent = text;
+      box.classList.add('open');
+    }
+
+    function closeTerminal() {
+      document.getElementById('terminal-box').classList.remove('open');
+    }
+  </script>
+
+</body>
+</html>
