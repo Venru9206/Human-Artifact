@@ -528,3 +528,131 @@ h1 {
   text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
 }
 
+/* ==========================================
+   11. INTERACTIVE ESSAY ARTIFACT STYLES
+   ========================================== */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.essay-progress {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  color: #ff00aa;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.story-node {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.story-node.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.essay-body p {
+  font-size: 1.2rem;
+  line-height: 1.75;
+  color: #e2e8f0;
+  margin-bottom: 20px;
+}
+
+/* Clickable Neon Footnote Trigger */
+.data-term {
+  color: #ff00aa;
+  border-bottom: 1px dashed #ff00aa;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.data-term:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px #ff00aa;
+}
+
+/* Terminal Side-Note Box */
+.terminal-box {
+  display: none;
+  background: rgba(255, 0, 170, 0.08);
+  border: 1px solid #ff00aa;
+  border-left: 4px solid #ff00aa;
+  padding: 15px 20px;
+  margin: 20px 0;
+  border-radius: 4px;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.terminal-box.open {
+  display: block;
+}
+
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  color: #ff00aa;
+  margin-bottom: 8px;
+}
+
+.close-terminal {
+  background: none;
+  border: none;
+  color: #00f0ff;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Choice Buttons Container */
+.choice-deck {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px dashed rgba(0, 240, 255, 0.4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.choice-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  background: rgba(0, 240, 255, 0.08);
+  color: #00f0ff;
+  border: 2px solid #00f0ff;
+  padding: 12px 20px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.25s ease;
+  letter-spacing: 1px;
+}
+
+.choice-btn:hover {
+  background: #00f0ff;
+  color: #031430;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+}
+
+.choice-btn.secondary {
+  border-color: #ff00aa;
+  color: #ff00aa;
+  background: rgba(255, 0, 170, 0.08);
+}
+
+.choice-btn.secondary:hover {
+  background: #ff00aa;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 0, 170, 0.6);
+}
